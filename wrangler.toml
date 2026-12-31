@@ -7,3 +7,6 @@ workers_dev = true
 binding = "DB"
 database_name = "kiko"
 database_id = "fd181a2a-48c8-4718-b9a2-faa143f02530"
+
+[triggers]
+crons = ["*/1 * * * *"]
