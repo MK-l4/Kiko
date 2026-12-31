@@ -1,0 +1,9 @@
+name = "kiko"
+main = "worker.js"
+compatibility_date = "2026-09-10"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kiko"
+database_id = "fd181a2a-48c8-4718-b9a2-faa143f02530"
