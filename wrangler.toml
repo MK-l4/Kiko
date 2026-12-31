@@ -1,7 +1,12 @@
-name = "vpn-bot"
+name = "kiko"            # имя вашего Worker в Cloudflare
 main = "worker.js"
-compatibility_date = "2025-01-01"
-compatibility_flags = ["nodejs_compat"]
+compatibility_date = "2026-12-01"
+
+[vars]
+ADMIN_IDS = "123456789"        # ваш Telegram ID (несколько через запятую)
+BOT_USERNAME = "Release_vpn_bot"      # без @
+VPN_KEY_TEMPLATE = "vless://{uuid}@example.com:443"
+BATCH = "30"                   # сообщений рассылки в минуту
 
 [[d1_databases]]
 binding = "DB"
@@ -9,4 +14,8 @@ database_name = "kiko"
 database_id = "fd181a2a-48c8-4718-b9a2-faa143f02530"
 
 [triggers]
-crons = ["*/1 * * * *"]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
+
