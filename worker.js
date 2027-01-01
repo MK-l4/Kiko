@@ -921,18 +921,27 @@ export default {
         if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== secret) return new Response('forbidden', { status: 403 });
         const update = await request.json();
         try { await buildBot(env).handle(update); }
-        catch (e) { console.error('update failed', e.stack || e.message); }
+        catch (e) {
+          console.error('update failed', e.stack || e.message);
+          const from = (update.message || update.callback_query)?.from?.id;
+          if (from && isAdmin(env, from)) await safeSend(env, from, `⚠️ Ошибка: ${esc(e.message)}`);
+        }
         return new Response('ok');
       }
       if (url.pathname === '/set-webhook') {
         await env.TELEGRAM.callApi('setWebhook', { url: `${url.origin}/webhook`, secret_token: secret,
           allowed_updates: ['message', 'callback_query', 'pre_checkout_query'] });
-        return new Response(`Webhook set to ${url.origin}/webhook`);
+        const me = await env.TELEGRAM.callApi('getMe');
+        const info = await env.TELEGRAM.callApi('getWebhookInfo');
+        const admins = adminIds(env);
+        return new Response(`OK, webhook установлен\nБот: @${me.username}\nАдрес: ${info.url}\nАдминов: ${admins.length}\n` +
+          `Последняя ошибка Telegram: ${info.last_error_message || 'нет'}`, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
       }
       return new Response('VPN bot is running. Open /set-webhook to register.');
     } catch (e) {
       console.error(e.stack || e.message);
-      return new Response('error: ' + (rawEnv.BOT_TOKEN && rawEnv.DB ? 'see logs' : e.message), { status: 500 });
+      return new Response('Ошибка: ' + (url.pathname === '/set-webhook' || !rawEnv.BOT_TOKEN || !rawEnv.DB ? e.message : 'см. логи'),
+        { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     }
   },
 
