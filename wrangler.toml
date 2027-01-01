@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-ADMIN_IDS = "123456789"        # ваш Telegram ID (несколько через запятую)
+ADMIN_IDS = "8731300341"        # ваш Telegram ID (несколько через запятую)
 BOT_USERNAME = "Release_vpn_bot"      # без @
 VPN_KEY_TEMPLATE = "vless://{uuid}@example.com:443"
 BATCH = "30"                   # сообщений рассылки в минуту
